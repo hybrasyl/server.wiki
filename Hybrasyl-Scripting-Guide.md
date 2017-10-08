@@ -353,7 +353,7 @@ Generally, a handler can be defined to handle text and option dialogs. A handler
 
 A way to use this handler might be:
 
-```
+```lua
 quantityLegend = world:NewDialogSequence('riona-legend-qty',
   world:NewTextDialog("Quantity", "Please enter a quantity", "and I will use that for the test.", 5, "AddLegendMarkWithQuantity(%RESPONSE%)"))
 ```
