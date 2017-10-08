@@ -94,7 +94,7 @@ It is possible to register dialog sequences globally (e.g. they can be reused by
 
 `void SetGreetingText(string text)`
 
-Set the greeting text (displayed at the main menu) for an associate.
+Set the greeting text (displayed at the main menu) for an associate. Note: This will override the XML setting.
 
 *Notes: Not yet implemented.*
 
