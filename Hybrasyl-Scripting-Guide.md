@@ -92,6 +92,10 @@ Registers a dialog sequence with an associate with a given `name`. This allows t
 
 It is possible to register dialog sequences globally (e.g. they can be reused by multiple NPCs) with a given name.
 
+`void SetGreetingText(string text)`
+
+Set the greeting text (displayed at the main menu) for an associate.
+
 `void AddPursuit(DialogSequence sequence)` 
 
 Registers a dialog sequence with an associate and adds it to the list of DialogSequences that can be evaluated when the main menu is generated. By default, adding a DialogSequence with no check function (see below) will simply ensure it shows up on the main menu.
