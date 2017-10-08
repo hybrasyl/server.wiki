@@ -96,6 +96,8 @@ It is possible to register dialog sequences globally (e.g. they can be reused by
 
 Set the greeting text (displayed at the main menu) for an associate.
 
+*Notes: Not yet implemented.*
+
 `void AddPursuit(DialogSequence sequence)` 
 
 Registers a dialog sequence with an associate and adds it to the list of DialogSequences that can be evaluated when the main menu is generated. By default, adding a DialogSequence with no check function (see below) will simply ensure it shows up on the main menu.
