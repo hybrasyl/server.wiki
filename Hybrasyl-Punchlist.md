@@ -27,12 +27,17 @@
 
 * Scripted castables
 * Guilds / motleys
-* Loot table support (full implementation of tables as defined in XML/XSD)
+* [baughj] Loot table support (full implementation of tables as defined in XML/XSD)
 * Group profile info is broken / not displaying correctly
 * Certain items are displaying with incorrect pants colors (e.g. shirt)
 * Arena / PVP
 * Elements need to be included in damage calculations 
 * Religion
 * Politics
+* [norrismiv] Mileth scripting
 
+## Extant bugs - in need of triage
+
+* [baughj] You can hear other people talking on different maps (!)
+* [baughj] Singular queue consumer design is creating lag under certain heavily loaded conditions
 
