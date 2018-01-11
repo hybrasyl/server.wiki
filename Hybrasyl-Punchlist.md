@@ -25,17 +25,19 @@
 
 ## TODO List
 
-* Scripted castables
+* [caeldeth] Scripted castables
 * [caeldeth] world data: most castables have wrong intent / radius or simply do not work on an XML level
 * [caeldeth] world data: missing items
+* [caeldeth] world data: map xml
+* [caeldeth] world data: map cleanup
 * [baughj] Guilds / motleys
 * Loot table support (full implementation of tables as defined in XML/XSD)
 * Group profile info is broken / not displaying correctly
 * Certain items are displaying with incorrect pants colors (e.g. shirt)
 * Arena / PVP
 * Elements need to be included in damage calculations 
-* Religion
-* Politics
+* [caeldeth/baughj]Religion
+* [caeldeth/baughj]Politics
 * [norrismiv] Mileth scripting
 * [norrismiv] Build process improvements (we want releases to be green, not partiallysucceeded)
 
