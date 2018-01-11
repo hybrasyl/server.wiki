@@ -36,10 +36,12 @@
 * Certain items are displaying with incorrect pants colors (e.g. shirt)
 * Arena / PVP
 * Elements need to be included in damage calculations 
-* [caeldeth/baughj]Religion
-* [caeldeth/baughj]Politics
+* [caeldeth/baughj] Religion
+* [caeldeth/baughj] Politics
 * [norrismiv] Mileth scripting
 * [norrismiv] Build process improvements (we want releases to be green, not partiallysucceeded)
+* [caeldeth] Populate github wiki
+* [caeldeth/baughj] Complete Library archiving
 
 ## Extant bugs - in need of triage
 
