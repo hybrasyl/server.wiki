@@ -26,6 +26,8 @@
 ## TODO List
 
 * Scripted castables
+* [caeldeth] world data: most castables have wrong intent / radius or simply do not work on an XML level
+* [caeldeth] world data: missing items
 * [baughj] Guilds / motleys
 * Loot table support (full implementation of tables as defined in XML/XSD)
 * Group profile info is broken / not displaying correctly
