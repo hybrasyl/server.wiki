@@ -26,8 +26,8 @@
 ## TODO List
 
 * Scripted castables
-* Guilds / motleys
-* [baughj] Loot table support (full implementation of tables as defined in XML/XSD)
+* [baughj] Guilds / motleys
+* Loot table support (full implementation of tables as defined in XML/XSD)
 * Group profile info is broken / not displaying correctly
 * Certain items are displaying with incorrect pants colors (e.g. shirt)
 * Arena / PVP
@@ -35,6 +35,7 @@
 * Religion
 * Politics
 * [norrismiv] Mileth scripting
+* [norrismiv] Build process improvements (we want releases to be green, not partiallysucceeded)
 
 ## Extant bugs - in need of triage
 
