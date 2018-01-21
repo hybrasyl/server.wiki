@@ -45,6 +45,6 @@
 
 ## Extant bugs - in need of triage
 
-* [baughj] You can hear other people talking on different maps (!) - fixed as of 1/21/18
-* [baughj] Singular queue consumer design is creating lag under certain heavily loaded conditions - fixed as of 1/21/18
+* [baughj] You can hear other people talking on different maps (!) - *fixed as of 1/21/18*
+* [baughj] Singular queue consumer design is creating lag under certain heavily loaded conditions - *fixed as of 1/21/18*
 
