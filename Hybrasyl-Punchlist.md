@@ -31,7 +31,7 @@
 * [caeldeth] world data: map xml
 * [caeldeth] world data: map cleanup
 * [baughj] Guilds / motleys
-* Loot table support (full implementation of tables as defined in XML/XSD)
+* [moseleyc] Loot table support (full implementation of tables as defined in XML/XSD)
 * Group profile info is broken / not displaying correctly
 * Certain items are displaying with incorrect pants colors (e.g. shirt)
 * Arena / PVP
