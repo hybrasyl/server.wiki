@@ -1,10 +1,8 @@
-# Hybrasyl 1.0 Design and Scope Documentation
+# Hybrasyl Project Statement
 
-Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget dolor. Aenean massa. Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Donec quam felis, ultricies nec, pellentesque eu, pretium quis, sem. Nulla consequat massa quis enim. Donec pede justo, fringilla vel, aliquet nec, vulputate eget, arcu. In enim justo, rhoncus ut, imperdiet a, venenatis vitae, justo.
+Project Hybrasyl is an effort to create a viable private server for Dark Ages in tribute to that ancient Temuair, or more specifically: a DOOMVAS v1 emulator. DOOMVAS, or Distributed Object Oriented Multimedia Virtual Active System (phew), was one of the first MMORPG server / client architectures, designed and implemented in collaboration between Nexon and IBM Korea in the late 1990s.
 
-## High Level Project Information
-
-Overview of project
+## High Level Project Documentation
 
 |Document Name|Location|
 |-|-|
