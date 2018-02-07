@@ -40,23 +40,30 @@ The following lines of authority are established.  The owner and all stakeholder
 
 ## Problem Statement
 
-Description of problem statement
+The management of Dark Ages throughout its life cycle has completely abandoned the original vision of the game, with additions being added with little to no consideration for balance or cohesion with the theme.
 
 ### Project Goals and Objectives
 
-Definitions of Goal Here
+1) Deliver a functioning DOOMVAS v1 server emulator  
+2) Deliver needed infrastructure and support tools for server management  
+3) Rebuild a facsimile of Deoch 10-20 Dark Ages  
+4) Develop new content and approve existing content from that era to align with the original vision of Dark Ages  
 
 ### Project Deliverables
 
-Deliverables here
+1) Hybrasyl Server  
+2) Hybrasyl Launcher  
+3) Hybrasyl World Content  
+4) Hybrasyl Map Editor  
+5) Hybrasyl XML Generator  
 
 ### Project Risks
 
-Risks here
+Add risks at a later date
 
 ### Project Constraints
 
-Restraints here
+The project is a joint collaboration by several individuals as an unpaid passion project.  Time constraints are expected, which will delay release.
 
 ### Project Assumptions
 
