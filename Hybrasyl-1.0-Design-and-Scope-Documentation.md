@@ -75,11 +75,17 @@ discussion of project scope
 
 ### Approved Project Subgoals
 
-Any items approved for work
+|Goal Name|Description|Project LOAs|Approved on|
+|-|-|-|-|
+|Wizard Refactoring|Revamp spell progression for wizards|Content|07-Feb-2018|
+|Castables leveling|Removed castable leveling as a game system|Server Content|07-Feb-2018|
+|Asset cleanup|Fix blatant errors in existing DA assets|Server Client Content|07-Feb-2018|
 
 ### Project Subgoals in analysis
 
-Project goals under review
+|Goal Name|Description|Project LOAs|In Analysis as of|
+|-|-|-|-|
+|Asset cleanup|Fix blatant errors in existing DA assets|Server Client Content|07-Feb-2018|
 
 ### Deferred Project Subgoals
 
@@ -87,7 +93,10 @@ To be implemented at a future date
 
 ### Rejected Project Subgoals
 
-Items rejected as scope creep or deferred until 2.0
+|Goal Name|Description|Project LOAs|Status|
+|-|-|-|-|
+|Custom assets|Create and use custom assets|Server Client Content|Deferred to 2.0|
+|Smart Castable Leveling|Base castable improvement times on smart formula|Server Client Content|Rejected|
 
 ## Project Priority list
 
