@@ -15,7 +15,7 @@ Overview of project
 ## Project Roles
 
 |Person|Role|Lines of Authority|
-|-|-|
+|-|-|-|
 |Kedian|Owner|Server, Client, Content, Tools|
 |Mike|Lead|Server, Client|
 |Kevbob|Lead|Client, Tools|
