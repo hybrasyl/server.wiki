@@ -87,11 +87,13 @@ discussion of project scope
 |-|-|-|-|
 |Asset cleanup|Fix blatant errors in existing DA assets|Server Client Content|07-Feb-2018|
 
-### Deferred Project Subgoals
+### Deferred 1.0 Project Subgoals
 
-To be implemented at a future date
+|Goal Name|Description|Project LOAs|Deferred reason|
+|-|-|-|-|
+|||||
 
-### Rejected Project Subgoals
+### Rejected/Out of Scope for 1.0 Project Subgoals
 
 |Goal Name|Description|Project LOAs|Status|
 |-|-|-|-|
