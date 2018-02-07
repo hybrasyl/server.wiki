@@ -79,13 +79,14 @@ discussion of project scope
 |-|-|-|-|
 |Wizard Refactoring|Revamp spell progression for wizards|Content|07-Feb-2018|
 |Castables leveling|Removed castable leveling as a game system|Server Content|07-Feb-2018|
-|Asset cleanup|Fix blatant errors in existing DA assets|Server Client Content|07-Feb-2018|
+|Archive Dark Ages Library|Archive existing library|Content|07-Feb-2018|
 
 ### Project Subgoals in analysis
 
 |Goal Name|Description|Project LOAs|In Analysis as of|
 |-|-|-|-|
 |Asset cleanup|Fix blatant errors in existing DA assets|Server Client Content|07-Feb-2018|
+|Create library canon|Sort library by canon vs. noncanon|Content|07-Feb-2018|
 
 ### Deferred 1.0 Project Subgoals
 
