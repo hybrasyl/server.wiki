@@ -47,7 +47,7 @@ The management of Dark Ages throughout its life cycle has completely abandoned t
 1) Deliver a functioning DOOMVAS v1 server emulator  
 2) Deliver needed infrastructure and support tools for server management  
 3) Rebuild a facsimile of Deoch 10-20 Dark Ages  
-4) Develop new content and approve existing content from that era to align with the original vision of Dark Ages  
+4) Develop new content and improve existing content from that era to align with the original vision of Dark Ages  
 
 ### Project Deliverables
 
