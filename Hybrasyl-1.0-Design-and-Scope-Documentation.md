@@ -12,7 +12,15 @@ Overview of project
 |Hybrasyl Vision|Link to Hybrasyl Vision|
 |Hybrasyl Release Milestones|Link to Milestones|
 
-### Project Goal
+### Project owner and stakeholders
+
+Table of owners and stakeholders
+
+## Problem Statement
+
+Description of problem statement
+
+### Project Goals and Objectives
 
 Definitions of Goal Here
 
@@ -72,5 +80,22 @@ Discussion of tool support
 
 Discussion of world priorities
 
+## Project Change Requests (PCR)
 
+Discussion of project change approval process
 
+### Methodology
+
+How and why PCRs are done
+
+### Approval Process
+
+Who approves
+
+### List of Approved PCRs
+
+Table of approved changes
+
+### List of disapproved PCRs
+
+Table of disapproved changes
