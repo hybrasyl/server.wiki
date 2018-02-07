@@ -44,5 +44,27 @@ To be implemented at a future date
 
 ### Rejected Project Subgoals
 
+Items rejected as scope creep or deferred until 2.0
+
+## Project Priority list
+
+Discussion of priorities
+
+### Development Priorities - Justin, Mike, KevBob
+
+Discussion of development priorities
+
+#### Infrastructure
+
+Discussion of server architecture
+
+#### Tool support
+
+Discussion of tool support
+
+### Community/World Priorities - Tom, Agrus
+
+Discussion of world priorities
+
 
 
