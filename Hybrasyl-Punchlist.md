@@ -42,6 +42,7 @@
 * [norrismiv] Build process improvements (we want releases to be green, not partiallysucceeded)
 * [caeldeth] Populate github wiki
 * [caeldeth/baughj] Complete Library archiving
+* [norrismiv] Parcel sending
 
 ## Extant bugs - in need of triage
 
