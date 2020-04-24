@@ -1,4 +1,4 @@
-# Hybrasyl Punchlist - January 2018
+# Hybrasyl Punchlist - April 2020
 
 ## Completed Game Systems
 
@@ -22,6 +22,8 @@
 * Who list
 * Worldmaps
 * Metafiles / meta database
+* Scripted castable support
+* Full loot table implementation
 
 ## TODO List
 
@@ -31,9 +33,6 @@
 * [caeldeth] world data: map xml
 * [caeldeth] world data: map cleanup
 * [baughj] Guilds / motleys
-* [moseleyc] Loot table support (full implementation of tables as defined in XML/XSD)
-* Group profile info is broken / not displaying correctly
-* Certain items are displaying with incorrect pants colors (e.g. shirt)
 * Arena / PVP
 * Elements need to be included in damage calculations 
 * [caeldeth/baughj] Religion
@@ -46,6 +45,5 @@
 
 ## Extant bugs - in need of triage
 
-* [baughj] You can hear other people talking on different maps (!) - *fixed as of 1/21/18*
-* [baughj] Singular queue consumer design is creating lag under certain heavily loaded conditions - *fixed as of 1/21/18*
+* Currently unknown
 
