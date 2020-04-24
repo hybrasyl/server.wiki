@@ -23,11 +23,11 @@
 * Worldmaps
 * Metafiles / meta database
 * Scripted castable support
-* Full loot table implementation
+* Full loot table implementation & monster loot
 
 ## TODO List
 
-* [caeldeth] Scripted castables
+* [caeldeth] Scripted castable implementations
 * [caeldeth] world data: most castables have wrong intent / radius or simply do not work on an XML level
 * [caeldeth] world data: missing items
 * [caeldeth] world data: map xml
