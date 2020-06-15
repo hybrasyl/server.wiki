@@ -32,7 +32,7 @@
 * [caeldeth] world data: missing items
 * [caeldeth] world data: map xml
 * [caeldeth] world data: map cleanup
-* [baughj] Guilds / motleys
+* [norrismiv] Guilds / motleys
 * Arena / PVP
 * Elements need to be included in damage calculations 
 * [caeldeth/baughj] Religion
