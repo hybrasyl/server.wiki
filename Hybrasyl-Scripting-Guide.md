@@ -367,3 +367,39 @@ quantityLegend = world:NewDialogSequence('riona-legend-qty',
 In this example, when a user enters in a quantity into this dialog, the function `AddLegendMarkWithQuantity` (a user defined function, here) will be called with the value entered into the text field.
 
 Note that Hybrasyl will perform basic escaping and sanitization; it's still your responsiblity to ensure the value makes sense / is a number (for instance, `tonumber` in Lua can be used for this purpose).
+
+
+### Dialog Field Guide
+When building npc/quest/reactor content for Hybrasyl, there is a simple structure that we have been using.
+1. Define text content.
+2. Define the OnSpawn function.
+   a. Start a pursuit
+   b. y
+   c. z
+   d. Repeat.
+3. Define any other functions.
+   a. The OnClick function 
+   b. Pass/Fail functions
+   c. Prize/Experience Award functions
+4. Test, drink, fix, repeat.
+   a. Common Error: x
+   b. Common Error: y
+   c. Common Error: z
+
+1. Define Text Content
+By defining the text content in one place, it makes it easy to make quick changes to what is said without scrolling through code which can appear out of order. These are done in an array of character strings that are stored outside of the other functions.
+EX:
+string_array_name_1 = { "words words words", "blah blah blah", "this is arguably better content already" }
+string_array_name_2 = { "line one\nline two", "line one\z
+this is still line one" }
+
+2. Define the OnSpawn function
+First start the function by declaring it. To do this just throw down "function OnSpawn()" at the very end of this function you will need to write "end" in order to indicate that the npc's mind is not completely resigned to the abyssal darkness of Chadul's realm. At least not completely.
+
+   a) Start a pursuit.
+
+   b) x
+
+   c) x
+
+   d) Repeat.
