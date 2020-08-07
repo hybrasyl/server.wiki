@@ -77,7 +77,7 @@ I would suggest working on NPC scripts pursuit by pursuit and blocking these off
 
 Pursuits and sequences are both started in the same way (because pursuits are sequences), but aside from the accessibility of "pursuit menu displays first" and "sequence options come later" and some self-inflicted naming convention stuff, pursuits are added differently than sequences at the end of each block of code.
 
-Next, let's make a pursuit for the NPC to offer. For the pursuit sequence variable name use the same name you made for the text content, but throw the word "lecture" at the end. You will then need to add the pursuit. This should be located after we finish what we want the pursuit to access but before the `end` of the function. For now, let's just put it on the line before the `end` of the function.
+Next, let's make a pursuit for the NPC to offer. For the pursuit sequence variable name use the same name you made for the text content, but throw the word `lecture` at the end. You will then need to add the pursuit. This should be located after we finish what we want the pursuit to access but before the `end` of the function. For now, let's just put it on the line before the `end` of the function.
 
 **Example:**
 > pursuit_name_lecture = world.NewDialogSequence("What Button Says", {what button does})
@@ -97,12 +97,29 @@ Make some space between the start and end of the pursuit. This is where the sequ
 
 You do actually have to name the sequences twice. Once for registering the sequences (sequence variable name) and another for referencing the registered sequences (sequence callback name). This has been a pretty consistent headache before I started using a naming convention to keep all of these straight. Numbers 1-5 below describe how sequence variables are named, number 6 describes how the actual sequence (or sequence callback) name is given.
 
-1. Text content are called by what is on the pursuit button: `pursuit_name` **EX: faerie_love**
-2. Sequences which are added as pursuits are called: `pursuit_name_lecture` **EX: faerie_love_lecture**
-3. Sequences which are not used for menus are called: `pursuit_name_meaningful_extension_dialog` **EX: faerie_love_how_dialog**
-4. Sequences which are used for menus are called: `pursuit_name_menu_dialog` or `pursuit_name_meaningful_extension_menu_dialog` **EX: faerie_love_menu_dialog**
-5. The menu options will be called by the same name as 4, but replace the word `dialog` with the word `options`**EX: faerie_love_menu_options**
-6. Sequences which are used as callbacks use the same names from 2, 3, or 4, but drop the "dialog" or "lecture" ending. `sequence_name` **EX: faerie_love_how**
+1. Text content are called by what is on the pursuit button: `pursuit_name`
+
+**EX: faerie_love**
+
+2. Sequences which are added as pursuits are called: `pursuit_name_lecture`
+
+**EX: faerie_love_lecture**
+
+3. Sequences which are not used for menus are called: `pursuit_name_meaningful_extension_dialog`
+
+**EX: faerie_love_how_dialog**
+
+4. Sequences which are used for menus are called: `pursuit_name_menu_dialog`/`pursuit_name_meaningful_extension_menu_dialog`
+
+**EX: faerie_love_menu_dialog**
+
+5. The menu options will be called by the same name as 4, but replace the word `dialog` with the word `options`
+
+**EX: faerie_love_menu_options**
+
+6. Sequences which are used as callbacks use the same names from 2, 3, or 4, without "dialog"/"lecture". `sequence_name`
+
+**EX: faerie_love_how**
 
 Like pursuits were added, sequences must be registered. Rather than registering each sequence immediately after where it is written, I found it cleaner to put them together immediately below where the sequences end and immediately above the pursuit was added. Sequence registering is only slightly different from pursuit adding, but you must do them or the NPC goes bananas.
 
@@ -207,7 +224,7 @@ Because the "Faerie Love" lecture uses the CompletionAward() function, I will be
 **Sample:**
 > world.NewFunctionDialog("woods()") )
 
-You should note that Kedian found that the code is a little prissy about the order where you place this, and it prefers these to not happen immediately before JumpDialogs. In these cases just make the FunctionDialog. There is a way around this if you point the client to the sequence you want to open in the function.
+You should note that Kedian found that the client is a little prissy about the order where you place this, and it prefers these to not happen immediately before JumpDialogs. In these cases just make the `FunctionDialog`. There is a way around this if you point the client to the sequence you want to open in the function.
 
 ***
 
@@ -377,6 +394,19 @@ An even quicker way to see if a player has already completed something beforehan
 
 > invoker.EndDialog()
 
+***
+
+# List of Invoker commands:
+|Code|Data taken from player|What player experiences|
+|-|-|-|
+|invoker.SystemMessage("butts")|none|infobar message says: butts|
+|invoker.SetCookie("hams", 1)|none|nothing|
+|invoker.GetCookie("hams")|data stored in "hams" cookie|...gatekeeping?GaTeKeEpInG|
+|invoker.HasCookie("hams")|returns "true" the player has the "hams" cookie|GaTeKeEpInG| 
+|invoker.Level|returns the level of the player|GaAaAaTeKeEpInG|
+|invoker.HasItem("Dagdas Whatsits", 3)|returns "true" if the player has 3 "Dagdas Whatsits" items|GATEKEEPING|
+|invoker.GetItem("Boogerbutt Trousers", 2)|none|player receives 2 "Boogerbutt Trouser" items|
+|invoker.GiveExperience(12345)|none|player receives 12345 experience points|
 ***
 
 OKAY, so that's all I have in my brain right now aside from the fact that markdown removes indentation. Absolutely feel free to check out the Devlin script in github for nice indentation and full script examples.
