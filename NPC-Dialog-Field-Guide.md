@@ -263,28 +263,48 @@ Most likely, you will be using a bunch of "if"/"elseif"/"else" statements with s
 
 **Example:**
 > if (1==0) then
+
 > invoker.SystemMessage("1==0 checks if 1 is equal to 0. This is false.")
+
 > invoker.EndDialog()
+
 > elseif (1!=1) then
+
 > invoker.SystemMessage("1!=1 checks if 1 is not equal to 1. This is also false")
+
 > invoker.EndDialog()
+
 > elseif (1>2) then
+
 > invoker.SystemMessage("1>2 checks if 1 is greater than 2. This is also also false")
+
 > invoker.EndDialog()
+
 > elseif (2<1) then
+
 > invoker.SystemMessage("2<1 checks if 2 is less than 1. This is also also also false")
+
 > invoker.EndDialog()
+
 > else
+
 > invoker.SystemMessage("This is what the player would see.")
+
 > end
 
 **Sample:**
 > if invoker.HasCookie("woods") then
+
 > invoker.EndDialog()
+
 > else
+
 > invoker.SetCookie("woods", 1)
+
 > invoker.GiveExperience(2000)
+
 > invoker.EndDialog()
+
 > end
 
 ## Invokers? Cookies? Explain yourself.
