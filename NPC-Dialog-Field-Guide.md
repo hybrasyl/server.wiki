@@ -396,17 +396,4 @@ An even quicker way to see if a player has already completed something beforehan
 
 ***
 
-# List of Invoker commands:
-|Code|Data taken from player|What player experiences|
-|-|-|-|
-|invoker.SystemMessage("butts")|none|infobar message says: butts|
-|invoker.SetCookie("hams", 1)|none|nothing|
-|invoker.GetCookie("hams")|data stored in "hams" cookie|...gatekeeping?GaTeKeEpInG|
-|invoker.HasCookie("hams")|returns "true" the player has the "hams" cookie|GaTeKeEpInG| 
-|invoker.Level|returns the level of the player|GaAaAaTeKeEpInG|
-|invoker.HasItem("Dagdas Whatsits", 3)|returns "true" if the player has 3 "Dagdas Whatsits" items|GATEKEEPING|
-|invoker.GetItem("Boogerbutt Trousers", 2)|none|player receives 2 "Boogerbutt Trouser" items|
-|invoker.GiveExperience(12345)|none|player receives 12345 experience points|
-***
-
 OKAY, so that's all I have in my brain right now aside from the fact that markdown removes indentation. Absolutely feel free to check out the Devlin script in github for nice indentation and full script examples.
