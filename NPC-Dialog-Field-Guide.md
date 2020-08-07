@@ -3,7 +3,7 @@
 When building NPC/quest/reactor content for Hybrasyl, there is a simple structure that we have been using to keep things organized and readable. Always, always, always feel free to make comments in your code, though.
 
 1. Define text content.
-2. Define the OnSpawn function. (pursuits, sequences, dialogs, options, etc.)
+2. Define the OnSpawn Handler. (pursuits, sequences, dialogs, options, etc.)
 3. Define any other functions. (OnClick(), PassFail(), CompletionAward(), and other functions)
 4. Test, weep bitter tears, drink, fix, repeat.
 
@@ -50,7 +50,7 @@ Please note that this string array uses `\z` a few times. This lets the program 
 
 ***
 
-# Define the OnSpawn Function.
+# Define the OnSpawn Handler.
 First start the function by declaring it. To do this just throw down `function OnSpawn()` at the very end of this function you will need to write `end` in order to indicate that the NPC's mind is not completely resigned to the abyssal darkness of Chadul's realm. At least not completely. Also forgetting to end a function will throw the "expected end" error, so there's that.
 
 **Example:**
@@ -65,9 +65,12 @@ First start the function by declaring it. To do this just throw down `function O
 
 Because the OnSpawn function does not require any input parameters, there does not need to be anything in the parentheses.
 
+OnSpawn is called when _any_ scripted item is spawned (created) in Hybrasyl. For an NPC, this is usually when the server starts.
+
 ***
 
 ## Pursuits
+
 Make some space between the function call and the function end. This is where the rest of your pursuits are going to live.
 
 I would suggest working on NPC scripts pursuit by pursuit and blocking these off before the mass of code makes your eyes cross. As Kedian has likely explained already, a pursuit is a main menu option. Beyond the main menu they are not called pursuits, they're just options that are tied to sequences. It is a little annoying at first, but you have to remember that all pursuits are sequences, but not all sequences are pursuits. Sequences are just the "choose your own adventure" paths which are accessed by the pursuit the player selects while in the game.
@@ -240,7 +243,33 @@ For menus which are placed within sequences, the options must come before the di
 
 You are not limited to only JumpDialogs here. You can use functions in case you need to do player status checks such as whether or not they are a peasant, what class the character is, and level they are currently, etc.
 
+### Callbacks
+
+Most (if not all) dialogs in Hybrasyl can define _callbacks_, which are Lua functions that are called when the dialog is displayed.
+You specify a callback in the dialog constructor (check the [API documentation for Dialogs](https://www.hybrasyl.com/docs/api/Hybrasyl.Dialogs.html)) or you can use `SetCallbackHandler`. Ordinarily you will set the handler to a function you've already written in a script.
+
 ***
+
+# Handlers and You
+
+A script can define any number of different handlers, which will be used by Hybrasyl if defined. For instance: `OnSpawn` is one such handler, which is automatically run when a script is invoked (generally when an object is instantiated, or created, within the world).
+
+Here is a list of handlers:
+
+|    Handler   | Objects        | Uses & Global Variables Available                                                                                                                                                                                                                                                            |
+|:------------:|----------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| OnSpawn      | All            | Called when any scripted object is created in the world. For instance: an NPC runs this the first time it is clicked; a reactor would run this when it is placed initially on a map during the world data loading.                                                                                                                                                                                                                                                                                             |
+| OnUse        | Items          | Called when a scripted item is used in the world. `invoker` is the person using the item; `item` will be set to the item object  running the script.                                                                                                                                         |
+| OnDamage     | Monsters       | Called when a scripted monster is damaged. `damage` will have the integer amount of damage done to the monster; `source` will be an object representing the attacker.                                                                                                                        |
+| OnHeal       | Monsters       | Called when a scripted monster is healed. `heal` will have the integer amount of healing done to the monster; `source` will be an object representing the healer.                                                                                                                            |
+| OnEntry      | Reactor        | Called when a creature enters a reactor (a scripted tile). `invoker` will be the creature entering the reactor; `source` will be the reactor itself.                                                                                                                                         |
+| OnLeave      | Reactor        | Called when a creature leave a reactor (a scripted tile).  `invoker`  will be the creature entering the reactor;  `source`  will be the reactor itself.                                                                                                                                      |
+| AoiEntry     | Monsters, NPCs, Reactors | Called when an object enters the "area of interest" of a creature. This means the object is visible (e.g. can be seen) by the creature.                                                                                                                                                      |
+| AoiDeparture | Monsters, NPCs, Reactors | Called when an object leaves the "area of interest" of a creature. This means the object is no longer visible (e.g. cannot be seen) by the creature. Imagine something leaving a player' s viewport.                                                                                         |
+| OnDrop       | Reactors       | Called when an item is dropped on a reactor (scripted tile). `invoker` will be the thing that dropped the item (almost always a player). `source` will be the reactor. `item` will be the dropped item.                                                                                      |
+| OnTake       | Reactors       | Called when an item is picked up off a reactor (scripted tile).  `invoker`  will be the thing that dropped the item (almost always a player).  `source`  will be the reactor.  `item`  will be the picked up item.                                                                           
+
+
 
 # Define the Other Functions.
 Functions are awesome. You can throw in tons of flavor with infobar messages, giving and taking items, checking player statuses, and all of that great stuff, but they do take some writing and this is likely where the logic testing is going to give you a headache later. If you find that something is getting pretty elaborate in order to work here, then it really helps to stop, take a beat, make a flow chart, and then dive back into it.
@@ -308,6 +337,13 @@ Most likely, you will be using a bunch of "if"/"elseif"/"else" statements with s
 > end
 
 ## Invokers? Cookies? Explain yourself.
+
+By convention, every script that runs in Hybrasyl has access to predefined global variables. These are primarily used to pass access to objects and information between C# and Lua.
+
+`invoker` - Whatever object or thing caused the currently running script to fire. For a dialog, this is a player interacting with an NPC.  
+`source` - This is defined in a variety of scripts as the "origin" of an action. For instance, the `source` in `OnDamage` would be the creature or object causing the damage.  
+`world` - The hybrasyl world object. This exposes an [API](https://www.hybrasyl.com/docs/api/Hybrasyl.Scripting.HybrasylWorld.html) that can be used to interact with the world (for instance, creating dialogs, getting the time, etc).
+
 Invokers are the players that are interacting with the NPC. These are the ones that initiate pursuits/sequences/dialogs, and not the ones that are invited in on the conversation later. Invokers have hidden statuses that track their progress with quests, when they last completed quests, last did tasks, etc. These are the cookies.
 
 And I love me some cookies.
