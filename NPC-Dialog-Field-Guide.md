@@ -95,8 +95,6 @@ Next, let's make a pursuit for the NPC to offer. For the pursuit sequence variab
 ### Sequences
 Make some space between the start and end of the pursuit. This is where the sequences are going to live.
 
-There are several types of sequences that we can use. Select the type of sequence that you require based on what you are trying to have the dialog do at that point in time. In the previous Example/Sample, we have already been introduced to `NewDialogSequence` and `NewJumpDialog`. In addition to these, I have been also using `NewFunctionDialog` extensively. Additionally, because quests often have experience given upon completion, Kedian created the `CompletionAward` function demonstrated in the example.
-
 You do actually have to name the sequences twice. Once for registering the sequences (sequence variable name) and another for referencing the registered sequences (sequence callback name). This has been a pretty consistent headache before I started using a naming convention to keep all of these straight. Numbers 1-5 below describe how sequence variables are named, number 6 describes how the actual sequence (or sequence callback) name is given.
 
 1. Text content are called by what is on the pursuit button: `pursuit_name` **EX: faerie_love**
@@ -132,6 +130,9 @@ Like pursuits were added, sequences must be registered. Rather than registering 
  
 
 ***
+### Dialogs
+
+There are several types of dialogs that sequences can use. Select the type of dialog that you require based on what you are trying to have the NPC "say" at that point in time. In the previous Example/Sample, we have already been introduced to `NewDialogSequence` and `NewJumpDialog`. In addition to these, I have been also using `NewFunctionDialog` extensively. Additionally, because quests often have experience given upon completion, Kedian created the `CompletionAward` function demonstrated in the example.
 
 **1. NewDialog**
 
