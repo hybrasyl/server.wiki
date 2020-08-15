@@ -4,11 +4,11 @@ This guide will help you to understand scripting in Hybrasyl. It is a living doc
 
 ## Scripting Environment / Terminology
 
-Scripting in Hybrasyl now uses [nLua](http://nlua.org). Each script has its own Lua state which lives for the entire lifetime of its `associate`. An associate is, simply put, the game object to which the script is attached (an item, an NPC, a reactor, etc). For instance, if we had a NPC named Foobar, `foobar.lua` would be the script associated with it, and `associate` in that script would mean our NPC.
+Scripting in Hybrasyl now uses [Moonsharp](https://www.moonsharp.org/). Each script has its own Lua state which lives for the entire lifetime of its `associate`. An associate is, simply put, the game object to which the script is attached (an item, an NPC, a reactor, etc). For instance, if we had a NPC named Foobar, `foobar.lua` would be the script associated with it, and `associate` in that script would mean our NPC.
 
-Each script also has access to a `world` object for the purposes of using the exposed World API, which can be used for a variety of functions, but mainly, is used for creating dialogs and dialog sequences.
+Each script also has access to a `world` object for the purposes of using the exposed [World API](https://www.hybrasyl.com/docs/api/Hybrasyl.Scripting.HybrasylWorld.html#properties), which can be used for a variety of functions, but mainly, is used for creating dialogs and dialog sequences.
 
-Scripts also have access to an `invoker` object, which, in general, will be a `HybrasylUser` object representing the player who invoked the script.
+Scripts also have access to a variety of other predefined variables, depending on their context. See below.
 
 We expose several .NET namespaces, as well, for advanced operations:
 
@@ -16,70 +16,31 @@ We expose several .NET namespaces, as well, for advanced operations:
 
 `Hybrasyl.Scripting` - The entire Scripting namespace itself is directly accessible to scripts.
 
-Please note that after script instantiation the `import` function is disabled, for safety. Also note that accessing C# functions from a Lua object requires `:` to be used, for instance:
+Please note that after script instantiation the `import` function is disabled, for safety. :)
 
-`world:NewDialog` is correct. `world.NewDialog` is not.
+Lastly, the scripting log is now kept in `scripting.log` in the same directory as `hybrasyl.log` (generally speaking, `Documents\Hybrasyl\scripting.log`). Scripting errors will be displayed in this log only. You can also write directly to this log using `WriteLog`. When errors occur, they will be written to this logfile.
 
-Pay close attention to this as you will get extremely arcane errors when you mess this up. :)
+## Script Handlers & Available Global Variables
 
-Properties can still be accessed using `.`, e.g. `invoker.Name`.
+The global object `invoker` and `associate` is generally always available for all of these functions, except `OnSpawn` (where it would make no sense).
 
-Lastly, the scripting log is now kept in `scripting.log` in the same directory as `hybrasyl.log` (generally speaking, `Documents\Hybrasyl\scripting.log`). Scripting errors will be displayed in this log only. You can also write directly to this log using `WriteLog`.
-
-## Script Handlers
-
-Currently implemented are `OnClick`, `OnSpawn`, `OnDeath`, `OnEntry`, `OnLeave`, `OnUse`. More are coming, such as `OnDrop`, `OnPickup`, `OnCast`, etc. The global object `invoker` is available for all of these functions except `OnSpawn` (where it would make no sense).
-
-`OnClick`
-
-This function is called when an object is clicked on. It doesn't need to be defined; in the absence of a defined OnClick function, a default is used which will simply result in an object's pursuits (main menu items) being displayed. `invoker` here is always a user. 
-
-`OnSpawn`
-
-This function is called when an object is spawned in the world. For NPCs, this is called when they are inserted into the world. `OnSpawn` is generally where dialog sequences and dialogs are created and attached to an `associate`. 
-
-`OnDeath` 
-
-This function is called when an object that can die, dies. `invoker` is the object (user or another NPC) that delivered the killing blow. 
-
-`OnEntry`
-
-This function is called when an object enters the "area of interest" (AOI) of another object. In general, this means the associate can "see" the object. `invoker` here can be a user, an NPC, an item dropped on the ground, etc.
-
-`OnLeave` 
-
-This function is called when an object leaves the "area of interest" of another object. `invoker` here is the object leaving the associate's AOI. 
-
-`OnUse` 
-
-This function is called when a user uses an item in their inventory. `invoker` here is the user that used the item. `OnUse` only has meaning inside item scripts. 
+|    Handler   | Objects        | Uses & Global Variables Available                                                                                                                                                                                                                                                            |
+|:------------:|----------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| OnSpawn      | All            | Called by every object when it is inserted into the world. Used to register dialogs, and do other "setup" work.                                                                                                                                                                                                                                                                     |
+| OnUse        | Items          | Called when a scripted item is used in the world. `invoker` is the person using the item; `item` will be set to the item object running the script.                                                                                                                                         |
+| OnDamage     | Monsters       | Called when a scripted monster is damaged. `damage` will have the integer amount of damage done to the monster; `source` will be an object representing the attacker.                                                                                                                        |
+| OnHeal       | Monsters       | Called when a scripted monster is healed. `heal` will have the integer amount of healing done to the monster; `source` will be an object representing the healer.                                                                                                                            |
+| OnEntry      | Reactor        | Called when a creature enters a reactor (a scripted tile). `invoker` will be the creature entering the reactor; `source` will be the reactor itself.                                                                                                                                         |
+| OnLeave      | Reactor        | Called when a creature leave a reactor (a scripted tile).  `invoker`  will be the creature entering the reactor;  `source`  will be the reactor itself.             
+| OnTake       | Reactor        | Called when an item is picked up off a reactor (a scripted tile). `invoker` will be the creature picking up the item; `source` will be the reactor itself; `item` will be the item being picked up.                            
+| OnDrop       | Reactor        | Called when an item is dropped onto a reactor (a scripted tile). `invoker` will be the creature picking up the item; `source` will be the reactor itself; `item` will be the item being dropped. 
+| OnHear       | All visible objects | Called when speech (say or shout) occurs nearby an object. `text` is what was said; `invoker` is the object that said it; `shout` is a boolean representing whether it was shouted or not.
 
 ## World Object
 
 The world object is a wrapped `HybrasylWorld` object which has an exposed API to scripts. It is currently used to create dialog sequences and dialogs. All scripts in Hybrasyl have global access to this item.
 
-`void WriteLog(string message)` 
-
-Writes a message to the scripting log. Useful for debugging or, well, logging. 
-
-`HybrasylDialog NewDialog(string displayText, [string preDisplayCallback, string postDisplayCallback])` 
-
-Create a new simple dialog with the given `displayText`, optionally using pre or post display callbacks. 
-
-*Notes: Currently only one `callback` is supported.*
-
-`HybrasylDialog NewTextDialog(string displayText, string topCaption, string bottomCaption, [int inputLength, string handler, string preDisplayCallback, string postDisplayCallback])`
-
-Create a new text input dialog, with the given `displayText`, using `topCaption` and `bottomCaption` as the input box captions. Optionally, you can define a maximum input length, a Lua expression to handle the input, and a pre/post display callback.
-
-*Notes: Currently only one `callback` is supported.*
-
-`HybrasylDialog NewOptionsDialog(string displayText, HybrasylDialogOptions dialogOptions, [ string handler, string preDisplayCallback, string PostDisplayCallback])`
-
-Create a new options dialog with the given `displayText` and `dialogOptions`. If a handler is specified, it will be used to process the player's choice (see "Handling Dialog Responses" below). You can also specify a pre/post display callback.
-
-*Notes: Currently only one `callback` is supported.*
-
+<TO BE UPDATED>
 ## Associate Object
 
 An associate, as mentioned above, is the in-game object with which the running script is associated. This need not be an NPC, but in most cases, it will be. In general, this will be a `HybrasylWorldObject` with the following functionality:
