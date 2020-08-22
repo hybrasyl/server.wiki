@@ -1,6 +1,12 @@
 _Look at this stuff, isn't it neat?_  
 
-## General
+## General - 8/22/2020
+* Items - Added overcoat variants of every class armor (356)
+* Items - Added overcoat variants of every class helmet (107)
+* Items - UD Priest necklaces are now a thing
+* Castables - Added Cooking 
+
+## General - 8/21/2020
 * Fix - Incorporated Hyb-102 - Colors
 * Fix - Incorporated Hyb-108 - Staves/2h Weapons now require corresponding skills
 * Fix - Incorporated Hyb-61 - Spell Lines
@@ -56,7 +62,7 @@ _Spell/Skill leveling is an arbitrarily punitive system of punishing you for not
 * Items - Various ores/ingots added
 * Items - Nearly all pre-master weapons can be smithed
 * Items - Added moss boots
-* Items - All non "Loures Market Village" boots can be enchanted/consecrated (looking at you Cured Boots)
+* Items - All non "Loures Market Village" boots can be enchanted/consecrated (looking at you Gray Boots)
 * Items - Stat spread on "Loures Market Village" boots now cover more stats
 * Items - Talgonite boots are a thing (they look smaller than you expected)
 * Items - Evened spread on hybrasyl/mythril/talgonite/shinguard boots.  Now favor basher/caster/hybrid/general, respectively
