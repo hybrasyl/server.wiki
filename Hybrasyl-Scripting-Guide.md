@@ -331,29 +331,3 @@ Note that Hybrasyl will perform basic escaping and sanitization; it's still your
 
 
 ***
-
-### Dialog Field Guide
-When building npc/quest/reactor content for Hybrasyl, there is a simple structure that we have been using.
-
-1. Define text content.
-2. Define the OnSpawn function. (start pursuits, define sequences, define options, create callbacks, register sequences, register pursuits, end function)
-3. Define any other functions. (infobar messages, OnClick(), PassFail(), Completion() and functions) 
-4. Test, drink, fix, repeat. (Common Errors: x, y, z)
-
-Define Text Content
-By defining the text content in one place, it makes it easy to make quick changes to what is said without scrolling through code which can appear out of order. These are done in an array of character strings that are stored outside of the other functions.
-EX:
-string_array_name_1 = { "words words words", "blah blah blah", "this is arguably better content already" }
-string_array_name_2 = { "line one\nline two", "line one\z
-this is still line one" }
-
-Define the OnSpawn function
-First start the function by declaring it. To do this just throw down "function OnSpawn()" at the very end of this function you will need to write "end" in order to indicate that the npc's mind is not completely resigned to the abyssal darkness of Chadul's realm. At least not completely.
-
-Start a pursuit.
-
-x
-
-x
-
-Repeat.
